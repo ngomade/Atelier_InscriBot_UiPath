@@ -71,8 +71,11 @@ Les mails reçus s'affichent sur **http://localhost:5000** (SMTP sur le port 25)
 4. Ouvrir une fois `Plateforme\index.html` dans Chrome pour vérifier que la page s'affiche, puis **fermer l'onglet** (le robot l'ouvre lui-même).
 5. Exécuter **Main.xaml** (Run File / F5).
 
-> **Variante serveur web** : si l'accès aux URL de fichier est bloqué, lancer dans le dossier `Plateforme`
-> la commande `python -m http.server 8080`, puis mettre `UrlPlateforme = http://localhost:8080/index.html` dans `Config.xlsx`.
+> **Mode serveur web (recommandé si « Impossible de naviguer vers l'URL spécifiée »)** : double-cliquer sur
+> `Plateforme\demarrer_serveur.bat` (aucune installation requise, la fenêtre doit rester ouverte), puis mettre
+> `UrlPlateforme = http://localhost:8080/index.html` dans `Data\Config.xlsx`. Le navigateur n'a plus besoin
+> d'accéder aux fichiers locaux. Si Open Browser échoue malgré tout, `Main.xaml` lance Chrome directement sur la
+> plateforme et poursuit ; l'extension UiPath reste toutefois indispensable pour la saisie (Attach Browser).
 
 ## 5. Résultat attendu
 

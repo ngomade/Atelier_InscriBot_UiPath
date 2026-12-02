@@ -1,0 +1,70 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="JournaliserAudit"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+ xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common"
+ xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CheminJournal" Type="InArgument(x:String)" />
+    <x:Property Name="in_Candidat" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_Statut" Type="InArgument(x:String)" />
+    <x:Property Name="in_Matricule" Type="InArgument(x:String)" />
+    <x:Property Name="in_Detail" Type="InArgument(x:String)" />
+    <x:Property Name="in_Tentatives" Type="InArgument(x:Int32)" />
+    <x:Property Name="io_dtAudit" Type="InOutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Security.SecureString</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="JournaliserAudit - traçabilité"><ui:InvokeCode ContinueOnError="{x:Null}" Code="' Ajoute une ligne au tableau d'audit et au journal texte (CNI masquée)&#xA;Dim cni As String = &quot;&quot;&#xA;Dim nomComplet As String = &quot;&quot;&#xA;Dim email As String = &quot;&quot;&#xA;Dim filiere As String = &quot;&quot;&#xA;If candidat IsNot Nothing Then&#xA;    cni = candidat(&quot;CNI&quot;).ToString.Trim&#xA;    nomComplet = (candidat(&quot;Nom&quot;).ToString.Trim.ToUpper &amp; &quot; &quot; &amp; candidat(&quot;Prenom&quot;).ToString.Trim).Trim&#xA;    email = candidat(&quot;Email&quot;).ToString.Trim&#xA;    filiere = candidat(&quot;Filiere&quot;).ToString.Trim&#xA;End If&#xA;Dim cniMasquee As String = If(cni.Length &gt;= 6, cni.Substring(0, 4) &amp; &quot;..&quot; &amp; cni.Substring(cni.Length - 2), If(cni = &quot;&quot;, &quot;(vide)&quot;, &quot;****&quot;))&#xA;Dim horodatage As String = Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)&#xA;audit.Rows.Add(horodatage, statut, cniMasquee, nomComplet, email, filiere, matricule, tentatives.ToString, detail)&#xA;Dim ligne As String = horodatage &amp; &quot;  &quot; &amp; statut.PadRight(15) &amp; &quot;CNI=&quot; &amp; cniMasquee.PadRight(10) &amp; &quot;  Mat=&quot; &amp; If(matricule = &quot;&quot;, &quot;-&quot;, matricule).PadRight(16) &amp; &quot;  &quot; &amp; detail&#xA;System.IO.File.AppendAllText(cheminJournal, ligne &amp; Environment.NewLine, System.Text.Encoding.UTF8)" DisplayName="Ajouter la ligne d'audit" Language="VBNet"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataRow" x:Key="candidat">[in_Candidat]</InArgument><InArgument x:TypeArguments="x:String" x:Key="statut">[in_Statut]</InArgument><InArgument x:TypeArguments="x:String" x:Key="matricule">[If(in_Matricule, &quot;&quot;)]</InArgument><InArgument x:TypeArguments="x:String" x:Key="detail">[If(in_Detail, &quot;&quot;)]</InArgument><InArgument x:TypeArguments="x:Int32" x:Key="tentatives">[in_Tentatives]</InArgument><InArgument x:TypeArguments="x:String" x:Key="cheminJournal">[in_CheminJournal]</InArgument><InOutArgument x:TypeArguments="sd:DataTable" x:Key="audit">[io_dtAudit]</InOutArgument></ui:InvokeCode.Arguments></ui:InvokeCode><ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;[AUDIT] &quot; &amp; in_Statut &amp; &quot; - &quot; &amp; If(in_Detail, &quot;&quot;)]" /></Sequence>
+</Activity>

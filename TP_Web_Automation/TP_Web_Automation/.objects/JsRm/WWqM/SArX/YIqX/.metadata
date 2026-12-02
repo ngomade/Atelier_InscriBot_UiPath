@@ -1,0 +1,14 @@
+﻿{
+  "Name": "In stock",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "YIqXIxIetky1bOi2wGgl8Q",
+  "Reference": "K4H5Xs1n1k2GdFc4c97XPg/YIqXIxIetky1bOi2wGgl8Q",
+  "ParentRef": "K4H5Xs1n1k2GdFc4c97XPg/SArXZ3GXgUCl-1lROoF-TA",
+  "Created": "2026-11-24T08:10:21.9307035Z",
+  "Updated": "2026-11-24T08:10:21.9307035Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

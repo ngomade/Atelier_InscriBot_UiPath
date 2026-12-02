@@ -1,0 +1,67 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ValiderCandidat"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+ xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common"
+ xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Candidat" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_dtReleve" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_Motif" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Security.SecureString</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="ValiderCandidat - exceptions métier"><ui:InvokeCode ContinueOnError="{x:Null}" Code="' Règles métier de validation d'un candidat (diapositive « Règles de validation »)&#xA;Dim motifs As New System.Collections.Generic.List(Of String)&#xA;Dim inv As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim nom As String = candidat(&quot;Nom&quot;).ToString.Trim&#xA;Dim prenom As String = candidat(&quot;Prenom&quot;).ToString.Trim&#xA;Dim email As String = candidat(&quot;Email&quot;).ToString.Trim&#xA;Dim tel As String = System.Text.RegularExpressions.Regex.Replace(candidat(&quot;Telephone&quot;).ToString, &quot;[\s\-\.]&quot;, &quot;&quot;)&#xA;Dim cni As String = candidat(&quot;CNI&quot;).ToString.Trim&#xA;Dim filiere As String = candidat(&quot;Filiere&quot;).ToString.Trim&#xA;Dim refPaiement As String = candidat(&quot;RefPaiement&quot;).ToString.Trim&#xA;&#xA;' 1. Nom et prénom&#xA;If nom = &quot;&quot; OrElse prenom = &quot;&quot; OrElse System.Text.RegularExpressions.Regex.IsMatch(nom &amp; prenom, &quot;\d&quot;) Then motifs.Add(&quot;NOM_INVALIDE&quot;)&#xA;&#xA;' 2. E-mail&#xA;If Not System.Text.RegularExpressions.Regex.IsMatch(email, &quot;^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$&quot;) Then motifs.Add(&quot;EMAIL_INVALIDE&quot;)&#xA;&#xA;' 3. Téléphone mobile camerounais (MTN / Orange) : 6[5-9] + 7 chiffres, indicatif +237 facultatif&#xA;If tel.StartsWith(&quot;+237&quot;) Then tel = tel.Substring(4)&#xA;If tel.StartsWith(&quot;00237&quot;) Then tel = tel.Substring(5)&#xA;If Not System.Text.RegularExpressions.Regex.IsMatch(tel, &quot;^6[5-9]\d{7}$&quot;) Then motifs.Add(&quot;TEL_INVALIDE&quot;)&#xA;&#xA;' 4. CNI présente&#xA;If cni = &quot;&quot; Then motifs.Add(&quot;CNI_MANQUANTE&quot;)&#xA;&#xA;' 5. Filière ouverte au concours&#xA;Dim filiereOk As Boolean = False&#xA;For Each f As String In config(&quot;Filieres&quot;).ToString.Split(&quot;;&quot;c)&#xA;    If String.Equals(f.Trim, filiere, StringComparison.OrdinalIgnoreCase) Then filiereOk = True&#xA;Next&#xA;If Not filiereOk Then motifs.Add(&quot;FILIERE_INCONNUE&quot;)&#xA;&#xA;' 6. Paiement retrouvé dans le relevé Mobile Money, au bon montant&#xA;Dim frais As Decimal = Decimal.Parse(config(&quot;FraisConcours&quot;).ToString, inv)&#xA;Dim trouve As Boolean = False&#xA;Dim montantOk As Boolean = False&#xA;If refPaiement &lt;&gt; &quot;&quot; Then&#xA;    For Each t As System.Data.DataRow In releve.Rows&#xA;        If t(&quot;Reference&quot;).ToString.Trim = refPaiement AndAlso t(&quot;Statut&quot;).ToString.Trim.ToUpper = &quot;SUCCES&quot; Then&#xA;            trouve = True&#xA;            If Decimal.Parse(t(&quot;Montant&quot;).ToString.Trim, inv) = frais Then montantOk = True&#xA;        End If&#xA;    Next&#xA;End If&#xA;If Not trouve Then&#xA;    motifs.Add(&quot;PAIEMENT_NON_TROUVE&quot;)&#xA;ElseIf Not montantOk Then&#xA;    motifs.Add(&quot;MONTANT_INCORRECT&quot;)&#xA;End If&#xA;&#xA;' 7. Âge à la date du concours&#xA;Dim naissance As DateTime&#xA;Dim dateConcours As DateTime = DateTime.ParseExact(config(&quot;DateConcours&quot;).ToString, &quot;dd/MM/yyyy&quot;, inv)&#xA;If Not DateTime.TryParseExact(candidat(&quot;DateNaissance&quot;).ToString.Trim, &quot;dd/MM/yyyy&quot;, inv, System.Globalization.DateTimeStyles.None, naissance) Then&#xA;    motifs.Add(&quot;DATE_NAISSANCE_INVALIDE&quot;)&#xA;Else&#xA;    Dim age As Integer = dateConcours.Year - naissance.Year&#xA;    If dateConcours &lt; naissance.AddYears(age) Then age = age - 1&#xA;    If age &lt; CInt(config(&quot;AgeMin&quot;).ToString) OrElse age &gt; CInt(config(&quot;AgeMax&quot;).ToString) Then motifs.Add(&quot;HORS_LIMITE_AGE&quot;)&#xA;End If&#xA;&#xA;motif = String.Join(&quot; | &quot;, motifs)" DisplayName="Appliquer les 7 règles de validation" Language="VBNet"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataRow" x:Key="candidat">[in_Candidat]</InArgument><InArgument x:TypeArguments="sd:DataTable" x:Key="releve">[in_dtReleve]</InArgument><InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="config">[in_Config]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="motif">[out_Motif]</OutArgument></ui:InvokeCode.Arguments></ui:InvokeCode><If Condition="[String.IsNullOrEmpty(out_Motif)]" DisplayName="If"><If.Then><ui:LogMessage DisplayName="Log Message" Level="Trace" Message="[&quot;Candidat valide : &quot; &amp; in_Candidat(&quot;Nom&quot;).ToString]" /></If.Then><If.Else><ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Candidat rejeté : &quot; &amp; in_Candidat(&quot;Nom&quot;).ToString &amp; &quot; -&gt; &quot; &amp; out_Motif]" /></If.Else></If></Sequence>
+</Activity>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Phone Number",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "y3278u9IaE-h7kHBi17Nlw",
+  "Reference": "K4H5Xs1n1k2GdFc4c97XPg/y3278u9IaE-h7kHBi17Nlw",
+  "ParentRef": "K4H5Xs1n1k2GdFc4c97XPg/Qlj6SnhVcUWRHHAVuyBKEw",
+  "Created": "2026-11-25T13:05:56.1078148Z",
+  "Updated": "2026-11-25T13:05:56.1078148Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

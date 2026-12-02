@@ -1,0 +1,68 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GenererRapportAudit"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+ xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common"
+ xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtAudit" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_Debut" Type="InArgument(s:DateTime)" />
+    <x:Property Name="in_CheminJournal" Type="InArgument(x:String)" />
+    <x:Property Name="out_CheminRapport" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Security.SecureString</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="GenererRapportAudit"><Sequence.Variables><Variable x:TypeArguments="sd:DataTable" Name="dtSynthese" /><Variable x:TypeArguments="x:String" Name="corps" /><Variable x:TypeArguments="x:String" Name="smtpUtilisateur" /><Variable x:TypeArguments="ss:SecureString" Name="smtpMotDePasse" /></Sequence.Variables><ui:InvokeCode ContinueOnError="{x:Null}" Code="' Calcule la synthèse, écrit la ligne FIN du journal et prépare le corps du mail au responsable&#xA;Dim nb As Func(Of String, Integer) = Function(s As String) As Integer&#xA;    Dim n As Integer = 0&#xA;    For Each r As System.Data.DataRow In audit.Rows&#xA;        If r(&quot;Statut&quot;).ToString = s Then n += 1&#xA;    Next&#xA;    Return n&#xA;End Function&#xA;Dim mailsOk As Integer = 0&#xA;For Each r As System.Data.DataRow In audit.Rows&#xA;    If r(&quot;Detail&quot;).ToString.Contains(&quot;Mail=OK&quot;) Then mailsOk += 1&#xA;Next&#xA;Dim fin As DateTime = Now&#xA;Dim duree As TimeSpan = fin - debut&#xA;Dim inscrits As Integer = nb(&quot;INSCRIT&quot;)&#xA;Dim minutesParDossier As Integer = CInt(config(&quot;MinutesManuellesParDossier&quot;).ToString)&#xA;synthese = New System.Data.DataTable(&quot;Synthese&quot;)&#xA;synthese.Columns.Add(&quot;Indicateur&quot;, GetType(String))&#xA;synthese.Columns.Add(&quot;Valeur&quot;, GetType(String))&#xA;synthese.Rows.Add(&quot;Robot&quot;, &quot;InscriBot v1.0&quot;)&#xA;synthese.Rows.Add(&quot;Compte d'exécution&quot;, Environment.UserName &amp; &quot; @ &quot; &amp; Environment.MachineName)&#xA;synthese.Rows.Add(&quot;Début&quot;, debut.ToString(&quot;dd/MM/yyyy HH:mm:ss&quot;))&#xA;synthese.Rows.Add(&quot;Fin&quot;, fin.ToString(&quot;dd/MM/yyyy HH:mm:ss&quot;))&#xA;synthese.Rows.Add(&quot;Durée totale&quot;, duree.ToString(&quot;hh\:mm\:ss&quot;))&#xA;synthese.Rows.Add(&quot;Candidats traités&quot;, audit.Rows.Count.ToString)&#xA;synthese.Rows.Add(&quot;Inscrits&quot;, inscrits.ToString)&#xA;synthese.Rows.Add(&quot;Mails de confirmation envoyés&quot;, mailsOk.ToString)&#xA;synthese.Rows.Add(&quot;Mails en échec&quot;, (inscrits - mailsOk).ToString)&#xA;synthese.Rows.Add(&quot;Rejetés (exceptions métier)&quot;, nb(&quot;REJETE&quot;).ToString)&#xA;synthese.Rows.Add(&quot;Doublons détectés&quot;, nb(&quot;DOUBLON&quot;).ToString)&#xA;synthese.Rows.Add(&quot;Erreurs système&quot;, nb(&quot;ERREUR_SYSTEME&quot;).ToString)&#xA;synthese.Rows.Add(&quot;Temps humain estimé évité (h)&quot;, Math.Round(audit.Rows.Count * minutesParDossier / 60.0, 1).ToString(System.Globalization.CultureInfo.InvariantCulture))&#xA;&#xA;System.IO.File.AppendAllText(cheminJournal, fin.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;) &amp; &quot;  FIN            Traités=&quot; &amp; audit.Rows.Count &amp; &quot; Inscrits=&quot; &amp; inscrits &amp; &quot; Rejets=&quot; &amp; nb(&quot;REJETE&quot;) &amp; &quot; Doublons=&quot; &amp; nb(&quot;DOUBLON&quot;) &amp; &quot; Erreurs=&quot; &amp; nb(&quot;ERREUR_SYSTEME&quot;) &amp; &quot; Durée=&quot; &amp; CInt(duree.TotalSeconds) &amp; &quot;s&quot; &amp; Environment.NewLine, System.Text.Encoding.UTF8)&#xA;&#xA;Dim lignes As New System.Text.StringBuilder()&#xA;For Each r As System.Data.DataRow In synthese.Rows&#xA;    lignes.Append(&quot;&lt;tr&gt;&lt;td style='padding:4px 10px;border:1px solid #ccc'&gt;&quot; &amp; r(0).ToString &amp; &quot;&lt;/td&gt;&lt;td style='padding:4px 10px;border:1px solid #ccc;text-align:right'&gt;&lt;b&gt;&quot; &amp; r(1).ToString &amp; &quot;&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&quot;)&#xA;Next&#xA;corps = System.IO.File.ReadAllText(config(&quot;ModeleRapport&quot;).ToString, System.Text.Encoding.UTF8).Replace(&quot;{TABLEAU}&quot;, lignes.ToString).Replace(&quot;{DATE}&quot;, fin.ToString(&quot;dd/MM/yyyy HH:mm&quot;))&#xA;cheminRapport = System.IO.Path.Combine(config(&quot;DossierSortie&quot;).ToString, &quot;Rapport_Audit_InscriBot_&quot; &amp; fin.ToString(&quot;yyyyMMdd_HHmmss&quot;) &amp; &quot;.xlsx&quot;)" DisplayName="Calculer la synthèse" Language="VBNet"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataTable" x:Key="audit">[in_dtAudit]</InArgument><InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="config">[in_Config]</InArgument><InArgument x:TypeArguments="s:DateTime" x:Key="debut">[in_Debut]</InArgument><InArgument x:TypeArguments="x:String" x:Key="cheminJournal">[in_CheminJournal]</InArgument><OutArgument x:TypeArguments="sd:DataTable" x:Key="synthese">[dtSynthese]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="corps">[corps]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="cheminRapport">[out_CheminRapport]</OutArgument></ui:InvokeCode.Arguments></ui:InvokeCode><ui:WriteRange AddHeaders="True" DataTable="[dtSynthese]" DisplayName="Écrire la feuille Synthese" SheetName="[&quot;Synthese&quot;]" StartingCell="A1" WorkbookPath="[out_CheminRapport]" /><ui:WriteRange AddHeaders="True" DataTable="[in_dtAudit]" DisplayName="Écrire la feuille Detail" SheetName="[&quot;Detail&quot;]" StartingCell="A1" WorkbookPath="[out_CheminRapport]" /><ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Rapport d'audit généré : &quot; &amp; out_CheminRapport]" /><TryCatch DisplayName="Envoyer le rapport (non bloquant)"><TryCatch.Try><If Condition="[in_Config(&quot;SMTP_Authentification&quot;).ToString.ToUpper = &quot;OUI&quot;]" DisplayName="Authentification SMTP ?"><If.Then><Sequence DisplayName="SMTP avec authentification"><ui:GetRobotCredential AssetName="[in_Config(&quot;SMTP_AssetIdentifiants&quot;).ToString]" DisplayName="Get Credential (Orchestrator Asset)" Password="[smtpMotDePasse]" Username="[smtpUtilisateur]" /><ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" Body="[corps]" DisplayName="Envoyer le rapport au responsable" From="[in_Config(&quot;Expediteur&quot;).ToString]" IsBodyHtml="True" Name="[in_Config(&quot;NomExpediteur&quot;).ToString]" Port="[CInt(in_Config(&quot;SMTP_Port&quot;).ToString)]" Server="[in_Config(&quot;SMTP_Serveur&quot;).ToString]" Subject="[&quot;Rapport d'audit InscriBot - &quot; &amp; Now.ToString(&quot;dd/MM/yyyy HH:mm&quot;)]" To="[in_Config(&quot;EmailResponsable&quot;).ToString]" Email="[smtpUtilisateur]" SecurePassword="[smtpMotDePasse]" SecureConnection="Auto"><ui:SendMail.Files><scg:List x:TypeArguments="InArgument(x:String)" Capacity="4"><InArgument x:TypeArguments="x:String">[out_CheminRapport]</InArgument><InArgument x:TypeArguments="x:String">[in_CheminJournal]</InArgument></scg:List></ui:SendMail.Files></ui:SendMail></Sequence></If.Then><If.Else><Sequence DisplayName="SMTP local sans authentification (smtp4dev)"><ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" Body="[corps]" DisplayName="Envoyer le rapport au responsable" From="[in_Config(&quot;Expediteur&quot;).ToString]" IsBodyHtml="True" Name="[in_Config(&quot;NomExpediteur&quot;).ToString]" Port="[CInt(in_Config(&quot;SMTP_Port&quot;).ToString)]" Server="[in_Config(&quot;SMTP_Serveur&quot;).ToString]" Subject="[&quot;Rapport d'audit InscriBot - &quot; &amp; Now.ToString(&quot;dd/MM/yyyy HH:mm&quot;)]" To="[in_Config(&quot;EmailResponsable&quot;).ToString]" Email="{x:Null}" SecurePassword="{x:Null}" SecureConnection="None"><ui:SendMail.Files><scg:List x:TypeArguments="InArgument(x:String)" Capacity="4"><InArgument x:TypeArguments="x:String">[out_CheminRapport]</InArgument><InArgument x:TypeArguments="x:String">[in_CheminJournal]</InArgument></scg:List></ui:SendMail.Files></ui:SendMail></Sequence></If.Else></If></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Envoi du rapport impossible : &quot; &amp; exception.Message]" /></ActivityAction></Catch></TryCatch.Catches></TryCatch></Sequence>
+</Activity>

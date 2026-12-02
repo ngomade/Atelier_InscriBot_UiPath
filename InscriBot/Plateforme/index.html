@@ -14,7 +14,8 @@
   input, select { width: 100%; padding: 6px; box-sizing: border-box; border: 1px solid #aab; border-radius: 4px; }
   button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 4px; background: #4291df; color: #fff; cursor: pointer; }
   button.sec { background: #888; }
-  #message { margin-top: 12px; padding: 8px; border-radius: 4px; min-height: 18px; font-weight: bold; }
+  #message { margin-top: 12px; padding: 8px; border-radius: 4px; font-weight: bold; border: 1px solid #ccd; }
+  #resultatRecherche { font-weight: bold; }
   .ok { background: #e3f5e8; color: #1b6b32; } .ko { background: #fbe3e1; color: #a12b1f; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
   th, td { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
@@ -52,14 +53,14 @@
     </select>
     <label for="refPaiement">Référence du paiement Mobile Money</label><input id="refPaiement" type="text">
     <button id="btnInscrire" type="button">Inscrire le candidat</button>
-    <div id="message"></div>
+    <label for="message">Message de la plateforme</label><input id="message" type="text" readonly>
   </section>
 
   <section>
     <h2>Rechercher un candidat par CNI</h2>
     <label for="rechercheCni">N° CNI</label><input id="rechercheCni" type="text">
     <button id="btnRechercher" type="button">Rechercher</button>
-    <p>Résultat : <span id="resultatRecherche">-</span></p>
+    <label for="resultatRecherche">Résultat de la recherche</label><input id="resultatRecherche" type="text" readonly value="-">
     <hr>
     <h2>Administration</h2>
     <p style="font-size:13px">Nombre d'inscrits : <b id="nbInscrits">0</b></p>
@@ -92,12 +93,12 @@
       `<tr><td>${c.matricule}</td><td>${c.nom}</td><td>${c.prenom}</td><td>${c.cni}</td><td>${c.filiere}</td>` +
       `<td>${c.centre}</td><td>${c.email}</td><td>${c.refPaiement}</td><td>${c.date}</td></tr>`).join("");
   }
-  function message(texte, ok) { $("message").textContent = texte; $("message").className = ok ? "ok" : "ko"; }
+  function message(texte, ok) { $("message").value = texte; $("message").className = ok ? "ok" : "ko"; }
 
   $("btnNouveau").onclick = () => {
     champs.forEach(c => $(c).value = "");
     $("filiere").value = ""; $("centre").value = "";
-    $("message").textContent = ""; $("message").className = "";
+    $("message").value = ""; $("message").className = "";
   };
 
   $("btnInscrire").onclick = () => {
@@ -124,10 +125,10 @@
   $("btnRechercher").onclick = () => {
     const cni = $("rechercheCni").value.trim();
     const t = lire().find(x => x.cni === cni);
-    $("resultatRecherche").textContent = t ? "EXISTE:" + t.matricule : "AUCUN";
+    $("resultatRecherche").value = t ? "EXISTE:" + t.matricule : "AUCUN";
   };
 
-  $("btnReinitialiser").onclick = () => { ecrire([]); afficher(); $("resultatRecherche").textContent = "-"; };
+  $("btnReinitialiser").onclick = () => { ecrire([]); afficher(); $("resultatRecherche").value = "-"; };
 
   afficher();
 </script>

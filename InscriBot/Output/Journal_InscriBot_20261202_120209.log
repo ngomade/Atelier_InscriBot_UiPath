@@ -1,0 +1,32 @@
+﻿2026-12-02 12:02:09  DEBUT          Robot=InscriBot v1.0  Compte=ASUS TUF A17  Machine=NGOMADE
+2026-12-02 12:02:13  ERREUR_SYSTEME CNI=1157..78    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:14  ERREUR_SYSTEME CNI=1157..78    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:16  ERREUR_SYSTEME CNI=1183..90    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:17  ERREUR_SYSTEME CNI=1197..81    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:17  REJETE         CNI=1135..01    Mat=-                 EMAIL_INVALIDE
+2026-12-02 12:02:18  ERREUR_SYSTEME CNI=1179..67    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:19  ERREUR_SYSTEME CNI=1169..17    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:19  REJETE         CNI=1167..91    Mat=-                 TEL_INVALIDE
+2026-12-02 12:02:21  ERREUR_SYSTEME CNI=1113..46    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:22  ERREUR_SYSTEME CNI=1126..12    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:22  REJETE         CNI=1141..82    Mat=-                 FILIERE_INCONNUE
+2026-12-02 12:02:23  ERREUR_SYSTEME CNI=1120..32    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:25  ERREUR_SYSTEME CNI=1192..79    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:25  REJETE         CNI=1165..11    Mat=-                 PAIEMENT_NON_TROUVE
+2026-12-02 12:02:26  ERREUR_SYSTEME CNI=1123..88    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:27  ERREUR_SYSTEME CNI=1113..84    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:27  REJETE         CNI=1125..58    Mat=-                 MONTANT_INCORRECT
+2026-12-02 12:02:29  ERREUR_SYSTEME CNI=1150..75    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:30  ERREUR_SYSTEME CNI=1131..01    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:30  REJETE         CNI=1191..52    Mat=-                 HORS_LIMITE_AGE
+2026-12-02 12:02:31  ERREUR_SYSTEME CNI=1170..53    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:33  ERREUR_SYSTEME CNI=1150..93    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:33  REJETE         CNI=(vide)      Mat=-                 CNI_MANQUANTE
+2026-12-02 12:02:35  ERREUR_SYSTEME CNI=1154..71    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:36  ERREUR_SYSTEME CNI=1153..76    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:37  ERREUR_SYSTEME CNI=1150..04    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:39  ERREUR_SYSTEME CNI=1153..14    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:40  ERREUR_SYSTEME CNI=1130..25    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:41  ERREUR_SYSTEME CNI=1172..32    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:43  ERREUR_SYSTEME CNI=1153..55    Mat=-                 Système : Object reference not set to an instance of an object.
+2026-12-02 12:02:43  FIN            Traités=30 Inscrits=0 Rejets=7 Doublons=0 Erreurs=23 Durée=37s

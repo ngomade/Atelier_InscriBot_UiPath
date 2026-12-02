@@ -1,0 +1,14 @@
+﻿{
+  "Name": "OL",
+  "Type": "Element",
+  "TaxonomyType": "Listbox",
+  "Id": "ZvWu36dt4U2KCzXACBEL6A",
+  "Reference": "K4H5Xs1n1k2GdFc4c97XPg/ZvWu36dt4U2KCzXACBEL6A",
+  "ParentRef": "K4H5Xs1n1k2GdFc4c97XPg/BWfnnJsU4kW7OSuuwzyPrw",
+  "Created": "2026-11-26T07:49:09.4347795Z",
+  "Updated": "2026-11-26T07:49:09.4347795Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

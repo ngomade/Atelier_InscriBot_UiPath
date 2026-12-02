@@ -1,0 +1,17 @@
+{
+  "Version": "1.0",
+  "IncludeWorkflows": [
+    "Main.xaml",
+    "Workflows/InitConfig.xaml",
+    "Workflows/ChargerDonnees.xaml",
+    "Workflows/ValiderCandidat.xaml",
+    "Workflows/JournaliserAudit.xaml",
+    "Workflows/VerifierDoublon.xaml",
+    "Workflows/CreerCompte.xaml",
+    "Workflows/EnvoyerMailConfirmation.xaml",
+    "Workflows/GenererRapportAudit.xaml"
+  ],
+  "EntryWorkflows": [
+    "Main.xaml"
+  ]
+}

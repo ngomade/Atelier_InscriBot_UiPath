@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge All products  Books to Scrape - Sandbox",
+  "Type": "Screen",
+  "Id": "SArXZ3GXgUCl-1lROoF-TA",
+  "Reference": "K4H5Xs1n1k2GdFc4c97XPg/SArXZ3GXgUCl-1lROoF-TA",
+  "ParentRef": "K4H5Xs1n1k2GdFc4c97XPg/WWqMWa-Sj0WkcGvY1qxvaw",
+  "Created": "2026-11-24T07:27:20.850503Z",
+  "Updated": "2026-11-24T07:27:20.850503Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

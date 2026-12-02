@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plateforme Inscription Concours ESTLC</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f3f6fa; color: #222; }
+  header { background: #00366c; color: #fff; padding: 14px 24px; }
+  header small { color: #99ccff; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 24px; }
+  section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  h2 { font-size: 16px; color: #00366c; margin-top: 0; }
+  label { display: block; font-size: 13px; margin-top: 8px; }
+  input, select { width: 100%; padding: 6px; box-sizing: border-box; border: 1px solid #aab; border-radius: 4px; }
+  button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 4px; background: #4291df; color: #fff; cursor: pointer; }
+  button.sec { background: #888; }
+  #message { margin-top: 12px; padding: 8px; border-radius: 4px; min-height: 18px; font-weight: bold; }
+  .ok { background: #e3f5e8; color: #1b6b32; } .ko { background: #fbe3e1; color: #a12b1f; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  th, td { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+  th { background: #e8f0fa; }
+  .full { grid-column: 1 / 3; }
+</style>
+</head>
+<body>
+<header>
+  <b>Plateforme d'inscription — Concours d'entrée ESTLC 2027</b><br>
+  <small>Université d'Ebolowa · École Supérieure de Transport, de Logistique et de Commerce — application simulée pour le TP RPA</small>
+</header>
+<main>
+  <section>
+    <h2>Nouveau candidat</h2>
+    <button id="btnNouveau" type="button" class="sec">Nouveau candidat</button>
+    <label for="nom">Nom</label><input id="nom" type="text">
+    <label for="prenom">Prénom(s)</label><input id="prenom" type="text">
+    <label for="dateNaissance">Date de naissance (jj/mm/aaaa)</label><input id="dateNaissance" type="text">
+    <label for="email">E-mail</label><input id="email" type="text">
+    <label for="telephone">Téléphone</label><input id="telephone" type="text">
+    <label for="cni">N° CNI</label><input id="cni" type="text">
+    <label for="filiere">Filière</label>
+    <select id="filiere">
+      <option value="">-- choisir --</option>
+      <option value="GI">Génie Informatique</option>
+      <option value="LT">Logistique et Transport</option>
+      <option value="CI">Commerce International</option>
+      <option value="MCL">Management de la Chaîne Logistique</option>
+    </select>
+    <label for="centre">Centre d'examen</label>
+    <select id="centre">
+      <option value="">-- choisir --</option>
+      <option>Ebolowa</option><option>Yaoundé</option><option>Douala</option>
+    </select>
+    <label for="refPaiement">Référence du paiement Mobile Money</label><input id="refPaiement" type="text">
+    <button id="btnInscrire" type="button">Inscrire le candidat</button>
+    <div id="message"></div>
+  </section>
+
+  <section>
+    <h2>Rechercher un candidat par CNI</h2>
+    <label for="rechercheCni">N° CNI</label><input id="rechercheCni" type="text">
+    <button id="btnRechercher" type="button">Rechercher</button>
+    <p>Résultat : <span id="resultatRecherche">-</span></p>
+    <hr>
+    <h2>Administration</h2>
+    <p style="font-size:13px">Nombre d'inscrits : <b id="nbInscrits">0</b></p>
+    <button id="btnReinitialiser" type="button" class="sec">Réinitialiser la base (avant une nouvelle exécution)</button>
+    <p style="font-size:12px;color:#666">Astuce : ajoutez <code>?panne=20</code> à l'URL pour simuler 20 % de pannes techniques
+      lors de l'inscription et tester la gestion des exceptions système (nouvelles tentatives).</p>
+  </section>
+
+  <section class="full">
+    <h2>Candidats inscrits</h2>
+    <table>
+      <thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>CNI</th><th>Filière</th><th>Centre</th><th>E-mail</th><th>Réf. paiement</th><th>Date</th></tr></thead>
+      <tbody id="listeInscrits"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  const CLE = "estlc_concours_2027";
+  const $ = id => document.getElementById(id);
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
+  const ecrire = l => { try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {} };
+  const panne = parseInt(new URLSearchParams(location.search).get("panne") || "0", 10);
+  const champs = ["nom", "prenom", "dateNaissance", "email", "telephone", "cni", "refPaiement"];
+
+  function afficher() {
+    const l = lire();
+    $("nbInscrits").textContent = l.length;
+    $("listeInscrits").innerHTML = l.map(c =>
+      `<tr><td>${c.matricule}</td><td>${c.nom}</td><td>${c.prenom}</td><td>${c.cni}</td><td>${c.filiere}</td>` +
+      `<td>${c.centre}</td><td>${c.email}</td><td>${c.refPaiement}</td><td>${c.date}</td></tr>`).join("");
+  }
+  function message(texte, ok) { $("message").textContent = texte; $("message").className = ok ? "ok" : "ko"; }
+
+  $("btnNouveau").onclick = () => {
+    champs.forEach(c => $(c).value = "");
+    $("filiere").value = ""; $("centre").value = "";
+    $("message").textContent = ""; $("message").className = "";
+  };
+
+  $("btnInscrire").onclick = () => {
+    const c = {};
+    champs.forEach(k => c[k] = $(k).value.trim());
+    c.codeFiliere = $("filiere").value;
+    c.filiere = $("filiere").selectedOptions[0].text;
+    c.centre = $("centre").value;
+    if (panne > 0 && Math.random() * 100 < panne) {
+      message("ERREUR_TECHNIQUE: service temporairement indisponible (simulation)", false); return;
+    }
+    if (!c.nom || !c.prenom || !c.cni || !c.email || !c.codeFiliere || !c.centre) {
+      message("ERREUR: champs obligatoires manquants", false); return;
+    }
+    const l = lire();
+    if (l.some(x => x.cni === c.cni)) { message("ERREUR: CNI déjà inscrite", false); return; }
+    const seq = l.filter(x => x.codeFiliere === c.codeFiliere).length + 1;
+    c.matricule = `CC27-${c.codeFiliere}-${String(seq).padStart(5, "0")}`;
+    c.date = new Date().toLocaleString("fr-FR");
+    l.push(c); ecrire(l); afficher();
+    message("OK: " + c.matricule, true);
+  };
+
+  $("btnRechercher").onclick = () => {
+    const cni = $("rechercheCni").value.trim();
+    const t = lire().find(x => x.cni === cni);
+    $("resultatRecherche").textContent = t ? "EXISTE:" + t.matricule : "AUCUN";
+  };
+
+  $("btnReinitialiser").onclick = () => { ecrire([]); afficher(); $("resultatRecherche").textContent = "-"; };
+
+  afficher();
+</script>
+</body>
+</html>

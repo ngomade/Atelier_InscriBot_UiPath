@@ -1,0 +1,10 @@
+#format 2
+Workflows/CreerCompte.xaml|639318063657013447
+Workflows/VerifierDoublon.xaml|639318063658484534
+Workflows/JournaliserAudit.xaml|639318063658158725
+Workflows/ValiderCandidat.xaml|639318063658444588
+Workflows/ChargerDonnees.xaml|639318063656740539
+Workflows/InitConfig.xaml|639318063657840346
+Workflows/EnvoyerMailConfirmation.xaml|639318063657310320
+Workflows/GenererRapportAudit.xaml|639318063657488063
+Main.xaml|639318063656153583

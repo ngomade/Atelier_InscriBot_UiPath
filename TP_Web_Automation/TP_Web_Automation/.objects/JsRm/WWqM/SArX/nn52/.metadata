@@ -1,0 +1,14 @@
+﻿{
+  "Name": "£51.77",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "nn52alNnUEaHRMC8areedA",
+  "Reference": "K4H5Xs1n1k2GdFc4c97XPg/nn52alNnUEaHRMC8areedA",
+  "ParentRef": "K4H5Xs1n1k2GdFc4c97XPg/SArXZ3GXgUCl-1lROoF-TA",
+  "Created": "2026-11-24T07:55:25.5928504Z",
+  "Updated": "2026-11-24T07:55:25.5928504Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

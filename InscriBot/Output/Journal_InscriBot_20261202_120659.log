@@ -1,0 +1,43 @@
+﻿2026-12-02 12:06:59  DEBUT          Robot=InscriBot v1.0  Compte=ASUS TUF A17  Machine=NGOMADE
+2026-12-02 12:07:32  ERREUR_SYSTEME CNI=1157..78    Mat=-                 Système : Impossible de trouver l’élément d’IU correspondant à ce sélecteur :
+<webctrl id='resultatRecherche' tag='INPUT'/>
+
+Les correspondances trouvées les plus proches sont les suivantes :
+[81%] <webctrl id='rechercheCni' tag='INPUT'/>
+[69%] <webctrl id='telephone' tag='INPUT'/>
+[68%] <webctrl id='refPaiement' tag='INPUT'/>
+[67%] <webctrl id='dateNaissance' tag='INPUT'/>
+[59%] <webctrl id='email' tag='INPUT'/>
+[59%] <webctrl id='prenom' tag='INPUT'/>
+[55%] <webctrl id='cni' tag='INPUT'/>
+[50%] <webctrl id='nom' tag='INPUT'/>
+2026-12-02 12:08:04  ERREUR_SYSTEME CNI=1157..78    Mat=-                 Système : Impossible de trouver l’élément d’IU correspondant à ce sélecteur :
+<webctrl id='resultatRecherche' tag='INPUT'/>
+
+Les correspondances trouvées les plus proches sont les suivantes :
+[81%] <webctrl id='rechercheCni' tag='INPUT'/>
+[69%] <webctrl id='telephone' tag='INPUT'/>
+[68%] <webctrl id='refPaiement' tag='INPUT'/>
+[67%] <webctrl id='dateNaissance' tag='INPUT'/>
+[59%] <webctrl id='email' tag='INPUT'/>
+[59%] <webctrl id='prenom' tag='INPUT'/>
+[55%] <webctrl id='cni' tag='INPUT'/>
+[50%] <webctrl id='nom' tag='INPUT'/>
+2026-12-02 12:08:16  ERREUR_SYSTEME CNI=1183..90    Mat=-                 Système : Nœud d'IU non valide.
+2026-12-02 12:08:46  ERREUR_SYSTEME CNI=1197..81    Mat=-                 Système : Impossible de trouver l’élément d’IU correspondant à ce sélecteur :
+<html app='chrome.exe' title='Plateforme Inscription Concours ESTLC'/>
+
+Les correspondances trouvées les plus proches sont les suivantes :
+[67%] <html app='chrome.exe' title='Extensions'/>
+2026-12-02 12:08:46  REJETE         CNI=1135..01    Mat=-                 EMAIL_INVALIDE
+2026-12-02 12:09:17  ERREUR_SYSTEME CNI=1179..67    Mat=-                 Système : Impossible de trouver l’élément d’IU correspondant à ce sélecteur :
+<html app='chrome.exe' title='Plateforme Inscription Concours ESTLC'/>
+
+Les correspondances trouvées les plus proches sont les suivantes :
+[67%] <html app='chrome.exe' title='Extensions'/>
+2026-12-02 12:09:47  ERREUR_SYSTEME CNI=1169..17    Mat=-                 Système : Impossible de trouver l’élément d’IU correspondant à ce sélecteur :
+<html app='chrome.exe' title='Plateforme Inscription Concours ESTLC'/>
+
+Les correspondances trouvées les plus proches sont les suivantes :
+[67%] <html app='chrome.exe' title='Extensions'/>
+2026-12-02 12:09:47  REJETE         CNI=1167..91    Mat=-                 TEL_INVALIDE
